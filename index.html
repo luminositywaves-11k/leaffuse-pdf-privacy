@@ -1,49 +1,602 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy & Terms — LeafFuse PDF Pro</title>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #1e293b; background: #f8fafc; margin: 0; padding: 24px; }
-    .container { max-width: 720px; margin: 0 auto; background: #ffffff; padding: 40px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; }
-    h1 { font-size: 26px; color: #0f172a; margin-top: 0; }
-    h2 { font-size: 18px; color: #1e40af; margin-top: 28px; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
-    p, li { font-size: 14px; color: #475569; }
-    .badge { display: inline-block; background: #dbeafe; color: #1d4ed8; font-weight: 700; font-size: 12px; padding: 4px 10px; border-radius: 9999px; margin-bottom: 16px; }
-    .footer { margin-top: 40px; text-align: center; font-size: 12px; color: #94a3b8; border-top: 1px solid #e2e8f0; padding-top: 20px; }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <span class="badge">100% Offline Privacy Guarantee</span>
-    <h1>Privacy Policy & Terms of Service</h1>
-    <p><strong>LeafFuse PDF Pro</strong> is committed to protecting your privacy. This policy outlines our offline-first architecture and local data security practices.</p>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>LeafFuse PDF Pro - Ultimate PDF Viewer & Document Suite</title>
+    <meta name="description" content="100% offline PDF reader, multi-format document converter, AES-256-GCM local encrypted vault, and offline text-to-speech suite." />
+    <meta name="theme-color" content="#1e3a8a" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="LeafFuse PDF" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      (function () {
+        var g = typeof globalThis !== 'undefined' ? globalThis : window;
+        try {
+          g.__LF_NEEDS_WORKER_POLYFILL__ =
+            typeof g.Iterator === 'undefined' ||
+            !g.Iterator.prototype ||
+            typeof g.Iterator.prototype.join !== 'function' ||
+            typeof g.Iterator.prototype.filter !== 'function' ||
+            typeof Promise === 'undefined' ||
+            typeof Promise.withResolvers !== 'function' ||
+            typeof Math.sumPrecise !== 'function' ||
+            typeof Uint8Array === 'undefined' ||
+            typeof Uint8Array.fromBase64 !== 'function';
 
-    <h2>1. Data Collection & Local Storage</h2>
-    <p>LeafFuse PDF Pro operates <strong>100% offline</strong> on your mobile device or browser. We do not collect, transmit, store, or analyze your personal documents, PDFs, e-books, or notes on any external cloud servers. All files remain strictly in your device's local IndexedDB and secure file storage.</p>
+          // Polyfill global Iterator and ES2025 Iterator Helpers on %IteratorPrototype% for iOS WKWebView / Safari
+          (function () {
+            var iterProto = null;
+            try {
+              iterProto = Object.getPrototypeOf(Object.getPrototypeOf([][Symbol.iterator]()));
+            } catch (e) {}
+            if (!iterProto || iterProto === Object.prototype) {
+              iterProto = {};
+            }
+            if (typeof g.Iterator === 'undefined') {
+              var IterCtor = function Iterator() {};
+              IterCtor.prototype = iterProto;
+              try {
+                Object.defineProperty(iterProto, 'constructor', {
+                  value: IterCtor,
+                  writable: true,
+                  configurable: true,
+                });
+              } catch (e) {}
+              g.Iterator = IterCtor;
+            } else if (!g.Iterator.prototype) {
+              g.Iterator.prototype = iterProto;
+            }
+            var P = g.Iterator.prototype || iterProto;
+            var wrapIter = function (nextFn) {
+              var it = Object.create(P);
+              it.next = nextFn;
+              it[Symbol.iterator] = function () {
+                return this;
+              };
+              return it;
+            };
+            if (typeof g.Iterator.from !== 'function') {
+              g.Iterator.from = function (O) {
+                if (O == null) throw new TypeError('Iterator.from called on null or undefined');
+                if (typeof O[Symbol.iterator] === 'function') {
+                  var got = O[Symbol.iterator]();
+                  if (got && typeof got.next === 'function') return got;
+                }
+                if (typeof O.next === 'function') {
+                  return wrapIter(function () {
+                    return O.next();
+                  });
+                }
+                throw new TypeError('Object is not iterable');
+              };
+            }
+            if (typeof P[Symbol.iterator] !== 'function') {
+              P[Symbol.iterator] = function () {
+                return this;
+              };
+            }
+            if (typeof P.map !== 'function') {
+              P.map = function (mapper) {
+                var self = this;
+                var counter = 0;
+                return wrapIter(function () {
+                  var step = self.next();
+                  if (step.done) return { value: undefined, done: true };
+                  return { value: mapper(step.value, counter++), done: false };
+                });
+              };
+            }
+            if (typeof P.filter !== 'function') {
+              P.filter = function (predicate) {
+                var self = this;
+                var counter = 0;
+                return wrapIter(function () {
+                  while (true) {
+                    var step = self.next();
+                    if (step.done) return { value: undefined, done: true };
+                    if (predicate(step.value, counter++)) {
+                      return { value: step.value, done: false };
+                    }
+                  }
+                });
+              };
+            }
+            if (typeof P.take !== 'function') {
+              P.take = function (limit) {
+                var self = this;
+                var remaining = Math.max(0, Math.trunc(Number(limit) || 0));
+                return wrapIter(function () {
+                  if (remaining <= 0) {
+                    if (typeof self.return === 'function') try { self.return(); } catch (e) {}
+                    return { value: undefined, done: true };
+                  }
+                  remaining--;
+                  return self.next();
+                });
+              };
+            }
+            if (typeof P.drop !== 'function') {
+              P.drop = function (limit) {
+                var self = this;
+                var toDrop = Math.max(0, Math.trunc(Number(limit) || 0));
+                var dropped = false;
+                return wrapIter(function () {
+                  if (!dropped) {
+                    dropped = true;
+                    while (toDrop > 0) {
+                      var s = self.next();
+                      if (s.done) return { value: undefined, done: true };
+                      toDrop--;
+                    }
+                  }
+                  return self.next();
+                });
+              };
+            }
+            if (typeof P.flatMap !== 'function') {
+              P.flatMap = function (mapper) {
+                var self = this;
+                var counter = 0;
+                var inner = null;
+                return wrapIter(function () {
+                  while (true) {
+                    if (inner) {
+                      var innerStep = inner.next();
+                      if (!innerStep.done) return innerStep;
+                      inner = null;
+                    }
+                    var step = self.next();
+                    if (step.done) return { value: undefined, done: true };
+                    var mapped = mapper(step.value, counter++);
+                    inner = g.Iterator.from(mapped);
+                  }
+                });
+              };
+            }
+            if (typeof P.reduce !== 'function') {
+              P.reduce = function (reducer) {
+                var hasAcc = arguments.length > 1;
+                var acc = arguments[1];
+                var counter = 0;
+                var step;
+                while (!(step = this.next()).done) {
+                  if (!hasAcc) {
+                    acc = step.value;
+                    hasAcc = true;
+                  } else {
+                    acc = reducer(acc, step.value, counter);
+                  }
+                  counter++;
+                }
+                if (!hasAcc) throw new TypeError('Reduce of empty iterator with no initial value');
+                return acc;
+              };
+            }
+            if (typeof P.toArray !== 'function') {
+              P.toArray = function () {
+                var out = [];
+                var step;
+                while (!(step = this.next()).done) out.push(step.value);
+                return out;
+              };
+            }
+            if (typeof P.forEach !== 'function') {
+              P.forEach = function (fn) {
+                var counter = 0;
+                var step;
+                while (!(step = this.next()).done) fn(step.value, counter++);
+              };
+            }
+            if (typeof P.some !== 'function') {
+              P.some = function (predicate) {
+                var counter = 0;
+                var step;
+                while (!(step = this.next()).done) {
+                  if (predicate(step.value, counter++)) {
+                    if (typeof this.return === 'function') try { this.return(); } catch (e) {}
+                    return true;
+                  }
+                }
+                return false;
+              };
+            }
+            if (typeof P.every !== 'function') {
+              P.every = function (predicate) {
+                var counter = 0;
+                var step;
+                while (!(step = this.next()).done) {
+                  if (!predicate(step.value, counter++)) {
+                    if (typeof this.return === 'function') try { this.return(); } catch (e) {}
+                    return false;
+                  }
+                }
+                return true;
+              };
+            }
+            if (typeof P.find !== 'function') {
+              P.find = function (predicate) {
+                var counter = 0;
+                var step;
+                while (!(step = this.next()).done) {
+                  if (predicate(step.value, counter++)) {
+                    if (typeof this.return === 'function') try { this.return(); } catch (e) {}
+                    return step.value;
+                  }
+                }
+                return undefined;
+              };
+            }
+            if (typeof P.join !== 'function') {
+              P.join = function (sep) {
+                var out = [];
+                var step;
+                while (!(step = this.next()).done) out.push(step.value);
+                return out.join(sep === undefined ? ',' : sep);
+              };
+            }
+          })();
 
-    <h2>2. Camera & Permissions</h2>
-    <p>The app requests camera access exclusively for the local <strong>Camera Scanner</strong> tool to capture and perspective-flatten physical document pages. Camera video frames are processed entirely on your device and are never recorded, cached, or uploaded.</p>
+          if (typeof Object.hasOwn !== 'function') {
+            Object.hasOwn = function (o, p) {
+              return Object.prototype.hasOwnProperty.call(Object(o), p);
+            };
+          }
+          if (typeof Promise !== 'undefined') {
+            if (typeof Promise.try !== 'function') {
+              Promise.try = function (fn) {
+                var args = Array.prototype.slice.call(arguments, 1);
+                return new Promise(function (resolve) {
+                  resolve(fn.apply(undefined, args));
+                });
+              };
+            }
+            if (typeof Promise.withResolvers !== 'function') {
+              Promise.withResolvers = function () {
+                var resolve, reject;
+                var promise = new Promise(function (res, rej) {
+                  resolve = res;
+                  reject = rej;
+                });
+                return { promise: promise, resolve: resolve, reject: reject };
+              };
+            }
+          }
+          if (typeof URL !== 'undefined' && typeof URL.parse !== 'function') {
+            URL.parse = function (url, base) {
+              try {
+                return base !== undefined ? new URL(url, base) : new URL(url);
+              } catch (e) {
+                return null;
+              }
+            };
+          }
+          if (typeof RegExp !== 'undefined' && typeof RegExp.escape !== 'function') {
+            RegExp.escape = function (str) {
+              return String(str).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            };
+          }
+          if (typeof Math.sumPrecise !== 'function') {
+            Math.sumPrecise = function (iterable) {
+              var sum = 0, comp = 0, count = 0;
+              var iter = iterable && iterable[Symbol.iterator] ? iterable[Symbol.iterator]() : null;
+              if (!iter) throw new TypeError('Math.sumPrecise requires an iterable');
+              var step;
+              while (!(step = iter.next()).done) {
+                var val = step.value;
+                if (typeof val !== 'number') throw new TypeError('Math.sumPrecise elements must be numbers');
+                if (Number.isNaN(val)) return NaN;
+                if (!Number.isFinite(val)) {
+                  if (count > 0 && !Number.isFinite(sum) && sum !== val) return NaN;
+                  sum += val;
+                  count++;
+                  continue;
+                }
+                var t = sum + val;
+                comp += Math.abs(sum) >= Math.abs(val) ? (sum - t) + val : (val - t) + sum;
+                sum = t;
+                count++;
+              }
+              return count === 0 ? -0 : sum + comp;
+            };
+          }
+          if (typeof Uint8Array !== 'undefined') {
+            if (typeof Uint8Array.prototype.toHex !== 'function') {
+              Uint8Array.prototype.toHex = function () {
+                var hex = '';
+                for (var i = 0; i < this.length; i++) {
+                  var h = this[i].toString(16);
+                  hex += h.length < 2 ? '0' + h : h;
+                }
+                return hex;
+              };
+            }
+            if (typeof Uint8Array.prototype.setFromHex !== 'function') {
+              Uint8Array.prototype.setFromHex = function (hex) {
+                var clean = String(hex);
+                var len = Math.floor(clean.length / 2);
+                var written = Math.min(this.length, len);
+                for (var i = 0; i < written; i++) {
+                  this[i] = parseInt(clean.slice(i * 2, i * 2 + 2), 16);
+                }
+                return { read: written * 2, written: written };
+              };
+            }
+            if (typeof Uint8Array.fromHex !== 'function') {
+              Uint8Array.fromHex = function (hex) {
+                var clean = String(hex);
+                var out = new Uint8Array(Math.floor(clean.length / 2));
+                for (var i = 0; i < out.length; i++) {
+                  out[i] = parseInt(clean.slice(i * 2, i * 2 + 2), 16);
+                }
+                return out;
+              };
+            }
+            if (typeof Uint8Array.prototype.toBase64 !== 'function') {
+              Uint8Array.prototype.toBase64 = function (opts) {
+                var alphabet = (opts && opts.alphabet === 'base64url')
+                  ? 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'
+                  : 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+                var omitPad = !!(opts && opts.omitPadding);
+                var out = '';
+                var len = this.length;
+                var i = 0;
+                while (i + 2 < len) {
+                  var n = (this[i] << 16) | (this[i + 1] << 8) | this[i + 2];
+                  out += alphabet[(n >> 18) & 63] + alphabet[(n >> 12) & 63] + alphabet[(n >> 6) & 63] + alphabet[n & 63];
+                  i += 3;
+                }
+                var rem = len - i;
+                if (rem === 1) {
+                  var n1 = this[i] << 16;
+                  out += alphabet[(n1 >> 18) & 63] + alphabet[(n1 >> 12) & 63] + (omitPad ? '' : '==');
+                } else if (rem === 2) {
+                  var n2 = (this[i] << 16) | (this[i + 1] << 8);
+                  out += alphabet[(n2 >> 18) & 63] + alphabet[(n2 >> 12) & 63] + alphabet[(n2 >> 6) & 63] + (omitPad ? '' : '=');
+                }
+                return out;
+              };
+            }
+            if (typeof Uint8Array.fromBase64 !== 'function') {
+              Uint8Array.fromBase64 = function (str) {
+                var clean = String(str || '').replace(/[\r\n\t ]+/g, '').replace(/-/g, '+').replace(/_/g, '/');
+                while (clean.length % 4 !== 0) clean += '=';
+                if (typeof atob === 'function') {
+                  var bin = atob(clean);
+                  var out = new Uint8Array(bin.length);
+                  for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+                  return out;
+                }
+                var chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+                var bytes = [];
+                for (var j = 0; j < clean.length; j += 4) {
+                  var c0 = chars.indexOf(clean[j]);
+                  var c1 = chars.indexOf(clean[j + 1]);
+                  var c2 = clean[j + 2] === '=' ? -1 : chars.indexOf(clean[j + 2]);
+                  var c3 = clean[j + 3] === '=' ? -1 : chars.indexOf(clean[j + 3]);
+                  if (c0 < 0 || c1 < 0) break;
+                  bytes.push((c0 << 2) | (c1 >> 4));
+                  if (c2 >= 0) bytes.push(((c1 & 15) << 4) | (c2 >> 2));
+                  if (c3 >= 0) bytes.push(((c2 & 3) << 6) | c3);
+                }
+                return new Uint8Array(bytes);
+              };
+            }
+            if (typeof Uint8Array.prototype.setFromBase64 !== 'function') {
+              Uint8Array.prototype.setFromBase64 = function (str) {
+                var decoded = Uint8Array.fromBase64(str);
+                var written = Math.min(this.length, decoded.length);
+                for (var i = 0; i < written; i++) this[i] = decoded[i];
+                return { read: String(str || '').length, written: written };
+              };
+            }
+          }
+          if (typeof Response !== 'undefined' && Response.prototype && typeof Response.prototype.bytes !== 'function') {
+            Response.prototype.bytes = function () {
+              return this.arrayBuffer().then(function (buf) { return new Uint8Array(buf); });
+            };
+          }
+          if (typeof Blob !== 'undefined' && Blob.prototype && typeof Blob.prototype.bytes !== 'function') {
+            Blob.prototype.bytes = function () {
+              return this.arrayBuffer().then(function (buf) { return new Uint8Array(buf); });
+            };
+          }
+          if (typeof ReadableStream !== 'undefined' && ReadableStream.prototype && typeof ReadableStream.prototype[Symbol.asyncIterator] !== 'function') {
+            ReadableStream.prototype[Symbol.asyncIterator] = function () {
+              var reader = this.getReader();
+              return {
+                next: function () { return reader.read(); },
+                return: function () {
+                  reader.releaseLock();
+                  return Promise.resolve({ value: undefined, done: true });
+                },
+                [Symbol.asyncIterator]: function () { return this; }
+              };
+            };
+          }
+          if (typeof Array !== 'undefined' && Array.prototype) {
+            if (typeof Array.prototype.at !== 'function') {
+              Array.prototype.at = function (n) {
+                var len = this.length >>> 0;
+                var idx = Math.trunc(n) || 0;
+                if (idx < 0) idx += len;
+                if (idx < 0 || idx >= len) return undefined;
+                return this[idx];
+              };
+            }
+            if (typeof Array.prototype.findLast !== 'function') {
+              Array.prototype.findLast = function (pred, thisArg) {
+                for (var i = this.length - 1; i >= 0; i--) {
+                  if (pred.call(thisArg, this[i], i, this)) return this[i];
+                }
+                return undefined;
+              };
+            }
+            if (typeof Array.prototype.toReversed !== 'function') {
+              Array.prototype.toReversed = function () {
+                return Array.prototype.slice.call(this).reverse();
+              };
+            }
+            if (typeof Array.prototype.toSorted !== 'function') {
+              Array.prototype.toSorted = function (cmp) {
+                return Array.prototype.slice.call(this).sort(cmp);
+              };
+            }
+          }
+          if (typeof Map !== 'undefined' && Map.prototype) {
+            if (typeof Map.prototype.getOrInsertComputed !== 'function') {
+              Map.prototype.getOrInsertComputed = function (key, cb) {
+                if (this.has(key)) return this.get(key);
+                var val = cb(key);
+                this.set(key, val);
+                return val;
+              };
+            }
+            if (typeof Map.prototype.getOrInsert !== 'function') {
+              Map.prototype.getOrInsert = function (key, val) {
+                if (this.has(key)) return this.get(key);
+                this.set(key, val);
+                return val;
+              };
+            }
+          }
+          if (typeof WeakMap !== 'undefined' && WeakMap.prototype) {
+            if (typeof WeakMap.prototype.getOrInsertComputed !== 'function') {
+              WeakMap.prototype.getOrInsertComputed = function (key, cb) {
+                if (this.has(key)) return this.get(key);
+                var val = cb(key);
+                this.set(key, val);
+                return val;
+              };
+            }
+            if (typeof WeakMap.prototype.getOrInsert !== 'function') {
+              WeakMap.prototype.getOrInsert = function (key, val) {
+                if (this.has(key)) return this.get(key);
+                this.set(key, val);
+                return val;
+              };
+            }
+          }
+          if (typeof Set !== 'undefined' && Set.prototype) {
+            if (typeof Set.prototype.union !== 'function') {
+              Set.prototype.union = function (other) {
+                var out = new Set(this);
+                other.forEach(function (v) { out.add(v); });
+                return out;
+              };
+            }
+            if (typeof Set.prototype.intersection !== 'function') {
+              Set.prototype.intersection = function (other) {
+                var out = new Set();
+                this.forEach(function (v) { if (other.has && other.has(v)) out.add(v); });
+                return out;
+              };
+            }
+            if (typeof Set.prototype.difference !== 'function') {
+              Set.prototype.difference = function (other) {
+                var out = new Set();
+                this.forEach(function (v) { if (!other.has || !other.has(v)) out.add(v); });
+                return out;
+              };
+            }
+          }
+        } catch (polyErr) {
+          if (typeof console !== 'undefined' && console.warn) console.warn('LeafFuse preboot polyfill notice:', polyErr);
+        }
 
-    <h2>3. Encrypted Vault Security</h2>
-    <p>Documents placed in the Local Vault are protected using AES-256-GCM local encryption with PBKDF2 key derivation. Encryption keys never leave your device.</p>
+        // Visible boot watchdog: ensures fatal module/parse errors before React mounts never leave a blank white screen
+        g.__LEAFFUSE_MOUNTED__ = false;
+        var showBootFallback = function (reason) {
+          if (g.__LEAFFUSE_MOUNTED__) return;
+          var el = document.getElementById('lf-boot-status');
+          if (!el) return;
+          el.innerHTML =
+            '<div style="max-width:360px;margin:0 auto;padding:20px;border-radius:18px;background:rgba(15,23,42,0.92);border:1px solid rgba(56,189,248,0.35);color:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,sans-serif;text-align:center;">' +
+            '<div style="font-size:16px;font-weight:700;margin-bottom:8px;">LeafFuse PDF Pro</div>' +
+            '<div style="font-size:12px;color:#cbd5e1;margin-bottom:14px;line-height:1.5;word-break:break-word;">' +
+            String(reason || 'Tap Reload to finish starting the app.') +
+            '</div>' +
+            '<button type="button" onclick="window.location.reload()" style="padding:10px 18px;border-radius:12px;border:none;background:#2563eb;color:#ffffff;font-size:13px;font-weight:700;cursor:pointer;">Reload App</button>' +
+            '</div>';
+        };
+        window.addEventListener('error', function (ev) {
+          if (!g.__LEAFFUSE_MOUNTED__ && ev && ev.message) {
+            showBootFallback('Startup error: ' + ev.message);
+          }
+        });
+        window.addEventListener('unhandledrejection', function (ev) {
+          if (!g.__LEAFFUSE_MOUNTED__ && ev && ev.reason) {
+            showBootFallback('Startup interrupted: ' + (ev.reason.message || ev.reason));
+          }
+        });
+        setTimeout(function () {
+          if (!g.__LEAFFUSE_MOUNTED__) {
+            showBootFallback('Still loading on this device. Tap Reload if this screen persists.');
+          }
+        }, 9000);
 
-    <h2>4. Third-Party Trackers & Analytics</h2>
-    <p>We do not include any third-party advertising networks, analytics scripts, user tracking beacons, or telemetry SDKs.</p>
+        // Automatic iOS & Android resolution + portrait/landscape orientation detector
+        var syncScreenProportions = function () {
+          try {
+            var docEl = document.documentElement;
+            if (!docEl) return;
+            var vw = Math.round((window.visualViewport && window.visualViewport.width) || window.innerWidth || docEl.clientWidth || 390);
+            var vh = Math.round((window.visualViewport && window.visualViewport.height) || window.innerHeight || docEl.clientHeight || 844);
+            var dpr = window.devicePixelRatio || 1;
+            var isLandscape = vw > vh;
+            var shortSide = Math.min(vw, vh);
+            var isPhone = shortSide <= 520;
+            var isPhoneLandscape = isLandscape && vh <= 520;
 
-    <h2>5. Terms of Service</h2>
-    <p>By downloading and using LeafFuse PDF Pro, you agree to use the software for personal document management. You retain 100% ownership of your documents. The software is provided "as is" without warranty of any kind.</p>
+            docEl.style.setProperty('--lf-vw', vw + 'px');
+            docEl.style.setProperty('--lf-vh', vh + 'px');
+            docEl.style.setProperty('--lf-dpr', String(dpr));
+            docEl.setAttribute('data-lf-orientation', isLandscape ? 'landscape' : 'portrait');
+            docEl.setAttribute('data-lf-device', isPhone ? 'phone' : shortSide <= 900 ? 'tablet' : 'desktop');
+            docEl.setAttribute('data-lf-phone-landscape', isPhoneLandscape ? 'true' : 'false');
 
-    <section id="support">
-      <h2>Support &amp; Contact</h2>
-      <p>Need help with LeafFuse PDF Pro? Email <a href="mailto:luminosity.waves@yahoo.com">luminosity.waves@yahoo.com</a> and we will reply within 2 business days.</p>
-      <p>Subscriptions are billed by Apple. To manage or cancel, open Settings &gt; [your name] &gt; Subscriptions on your iPhone or iPad. To restore a purchase, tap Restore Purchases on the LeafFuse PDF Pro plans screen.</p>
-    </section>
-
-    <div class="footer">
-      &copy; 2026 LeafFuse PDF Pro. All rights reserved.
+            // Proportionally scale root font-size for both portrait (up/down) and landscape (sideways)
+            var rootPx = 16;
+            if (isPhoneLandscape) {
+              rootPx = Math.max(13.0, Math.min(15.0, (vh / 390) * 14.4));
+            } else if (vw < 430) {
+              rootPx = Math.max(13.25, Math.min(15.75, (vw / 412) * 15.5));
+            }
+            docEl.style.fontSize = rootPx.toFixed(2) + 'px';
+          } catch (e) {}
+        };
+        syncScreenProportions();
+        window.addEventListener('resize', syncScreenProportions, { passive: true });
+        window.addEventListener('orientationchange', function () {
+          syncScreenProportions();
+          setTimeout(syncScreenProportions, 60);
+          setTimeout(syncScreenProportions, 220);
+        }, { passive: true });
+        if (window.screen && window.screen.orientation && window.screen.orientation.addEventListener) {
+          try {
+            window.screen.orientation.addEventListener('change', function () {
+              syncScreenProportions();
+              setTimeout(syncScreenProportions, 80);
+            });
+          } catch (e) {}
+        }
+        if (window.visualViewport) {
+          window.visualViewport.addEventListener('resize', syncScreenProportions, { passive: true });
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root" style="min-height:100vh;background:#071226;display:flex;align-items:center;justify-content:center;">
+      <div id="lf-boot-status" style="color:#cbd5e1;font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:13px;font-weight:600;letter-spacing:0.02em;text-align:center;padding:24px;">
+        Loading LeafFuse PDF Pro…
+      </div>
     </div>
-  </div>
-</body>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
+

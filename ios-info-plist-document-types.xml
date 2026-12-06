@@ -1,0 +1,114 @@
+<!--
+  LeafFuse PDF Pro — iOS Info.plist Native Document & Photo Type Registration
+  ===========================================================================
+  Merge these keys into ios/App/App/Info.plist (automatically or in Codemagic post-cap-add hook)
+  so iPhone & iPad Files, Photos, Mail, AirDrop, and Share Sheet list LeafFuse PDF Pro
+  for HEIC, HEIF, GIF, WebP, SVG, RTF, Pages, Numbers, Keynote, PDF, Office, and Images.
+-->
+<key>LSSupportsOpeningDocumentsInPlace</key>
+<true/>
+<key>UIFileSharingEnabled</key>
+<true/>
+<key>NSCameraUsageDescription</key>
+<string>LeafFuse PDF Pro uses your camera for Smart Document Scanning, ID cards, books, and business cards 100% offline.</string>
+<key>NSPhotoLibraryUsageDescription</key>
+<string>LeafFuse PDF Pro imports HEIC, HEIF, GIF, WebP, SVG, JPEG, and PNG photos from your iPhone/iPad library 100% offline.</string>
+<key>NSPhotoLibraryAddUsageDescription</key>
+<string>LeafFuse PDF Pro saves exported HEIC, HEIF, JPEG, PNG, WebP, GIF, and scanned images directly to your Photos library.</string>
+<key>CFBundleDocumentTypes</key>
+<array>
+  <dict>
+    <key>CFBundleTypeName</key>
+    <string>PDF Document</string>
+    <key>LSHandlerRank</key>
+    <string>Alternate</string>
+    <key>LSItemContentTypes</key>
+    <array>
+      <string>com.adobe.pdf</string>
+    </array>
+  </dict>
+  <dict>
+    <key>CFBundleTypeName</key>
+    <string>iPhone HEIC &amp; HEIF Photos</string>
+    <key>LSHandlerRank</key>
+    <string>Alternate</string>
+    <key>LSItemContentTypes</key>
+    <array>
+      <string>public.heic</string>
+      <string>public.heif</string>
+      <string>public.heif-standard</string>
+      <string>public.image</string>
+      <string>public.jpeg</string>
+      <string>public.png</string>
+      <string>com.compuserve.gif</string>
+      <string>org.webmproject.webp</string>
+      <string>public.svg-image</string>
+      <string>com.adobe.raw-image</string>
+    </array>
+  </dict>
+  <dict>
+    <key>CFBundleTypeName</key>
+    <string>Rich Text &amp; Apple Notes</string>
+    <key>LSHandlerRank</key>
+    <string>Alternate</string>
+    <key>LSItemContentTypes</key>
+    <array>
+      <string>public.rtf</string>
+      <string>com.apple.rtfd</string>
+      <string>public.plain-text</string>
+      <string>public.html</string>
+    </array>
+  </dict>
+  <dict>
+    <key>CFBundleTypeName</key>
+    <string>Apple Pages Document</string>
+    <key>LSHandlerRank</key>
+    <string>Alternate</string>
+    <key>LSItemContentTypes</key>
+    <array>
+      <string>com.apple.iwork.pages.sffpages</string>
+      <string>com.apple.iwork.pages.pages</string>
+      <string>com.apple.iwork.pages.pages-tef</string>
+    </array>
+  </dict>
+  <dict>
+    <key>CFBundleTypeName</key>
+    <string>Apple Numbers Spreadsheet</string>
+    <key>LSHandlerRank</key>
+    <string>Alternate</string>
+    <key>LSItemContentTypes</key>
+    <array>
+      <string>com.apple.iwork.numbers.sffnumbers</string>
+      <string>com.apple.iwork.numbers.numbers</string>
+      <string>com.apple.iwork.numbers.numbers-tef</string>
+    </array>
+  </dict>
+  <dict>
+    <key>CFBundleTypeName</key>
+    <string>Apple Keynote Presentation</string>
+    <key>LSHandlerRank</key>
+    <string>Alternate</string>
+    <key>LSItemContentTypes</key>
+    <array>
+      <string>com.apple.iwork.keynote.sffkey</string>
+      <string>com.apple.iwork.keynote.key</string>
+      <string>com.apple.iwork.keynote.key-tef</string>
+    </array>
+  </dict>
+  <dict>
+    <key>CFBundleTypeName</key>
+    <string>Microsoft Office Documents</string>
+    <key>LSHandlerRank</key>
+    <string>Alternate</string>
+    <key>LSItemContentTypes</key>
+    <array>
+      <string>org.openxmlformats.wordprocessingml.document</string>
+      <string>org.openxmlformats.spreadsheetml.sheet</string>
+      <string>org.openxmlformats.presentationml.presentation</string>
+      <string>com.microsoft.word.doc</string>
+      <string>com.microsoft.excel.xls</string>
+      <string>com.microsoft.powerpoint.ppt</string>
+      <string>public.comma-separated-values-text</string>
+    </array>
+  </dict>
+</array>

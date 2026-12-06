@@ -1,0 +1,6 @@
+{
+  "name": "LeafFuse PDF Pro - Ultimate PDF Viewer & Document Suite",
+  "description": "100% offline PDF reader, multi-format document converter, AES-256-GCM local encrypted vault, and offline text-to-speech suite.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
