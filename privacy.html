@@ -1,43 +1,135 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy & Terms — LeafFuse PDF Pro</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="LeafFuse PDF Pro Privacy Policy and Terms of Service.">
+  <meta name="theme-color" content="#ffffff">
+  <title>Privacy Policy &amp; Terms of Service | LeafFuse PDF Pro</title>
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #1e293b; background: #f8fafc; margin: 0; padding: 24px; }
-    .container { max-width: 720px; margin: 0 auto; background: #ffffff; padding: 40px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; }
-    h1 { font-size: 26px; color: #0f172a; margin-top: 0; }
-    h2 { font-size: 18px; color: #1e40af; margin-top: 28px; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
-    p, li { font-size: 14px; color: #475569; }
-    .badge { display: inline-block; background: #dbeafe; color: #1d4ed8; font-weight: 700; font-size: 12px; padding: 4px 10px; border-radius: 9999px; margin-bottom: 16px; }
-    .footer { margin-top: 40px; text-align: center; font-size: 12px; color: #94a3b8; border-top: 1px solid #e2e8f0; padding-top: 20px; }
+    :root { color-scheme: light; --blue: #294f9d; --ink: #171c2a; --body: #59616c; --rule: #e2e7e9; }
+    * { box-sizing: border-box; }
+    html { background: #f7f8fa; }
+    body {
+      margin: 0; padding: 24px 16px;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--body); background: #f7f8fa;
+      font-size: 17px; line-height: 1.62;
+    }
+    main {
+      width: 100%; max-width: 760px; margin: 0 auto;
+      padding: 28px 58px 48px;
+      background: #fff; border: 1px solid #e4e7eb;
+      border-radius: 0 0 22px 22px;
+      box-shadow: 0 10px 30px rgba(22, 35, 55, .045);
+    }
+    .badge {
+      display: inline-block; padding: 5px 15px; margin: 0 0 22px;
+      border-radius: 22px; background: #e1edff; color: #2855a5;
+      font-size: 14px; line-height: 1.6; font-weight: 700;
+    }
+    .effective-date { margin: -14px 0 24px; font-size: 15px; color: var(--body); }
+    h1 { color: var(--ink); font-size: 34px; line-height: 1.55; margin: 0 0 28px; letter-spacing: -.45px; }
+    .intro { margin: 0 0 42px; }
+    section { margin: 0 0 40px; }
+    h2 {
+      color: var(--blue); font-size: 24px; line-height: 1.35;
+      margin: 0 0 20px; padding: 0 0 14px;
+      border-bottom: 2px solid var(--rule); font-weight: 700;
+    }
+    p { margin: 0; }
+    p + p { margin-top: 14px; }
+    ul { margin: 14px 0 0; padding-left: 24px; }
+    li { margin-bottom: 12px; }
+    li:last-child { margin-bottom: 0; }
+    strong { font-weight: 700; }
+    a { color: var(--blue); }
+    footer {
+      border-top: 1px solid var(--rule); margin-top: 54px;
+      padding-top: 26px; text-align: center; color: #a0a7af;
+      font-size: 15px;
+    }
+    @media (max-width: 600px) {
+      body { padding: 0 12px 24px; font-size: 17px; line-height: 1.62; }
+      main { padding: 24px 24px 42px; border-radius: 0 0 20px 20px; }
+      h1 { font-size: 32px; line-height: 1.8; margin-bottom: 24px; }
+      h2 { font-size: 23px; }
+      .intro { margin-bottom: 42px; }
+      section { margin-bottom: 40px; }
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <span class="badge">100% Offline Privacy Guarantee</span>
-    <h1>Privacy Policy & Terms of Service</h1>
-    <p><strong>LeafFuse PDF Pro</strong> is committed to protecting your privacy. This policy outlines our offline-first architecture and local data security practices.</p>
+  <main>
+    <div class="badge">Offline-First Privacy</div>
+    <h1>Privacy Policy &amp; Terms of Service</h1>
+    <p class="effective-date"><strong>Effective Date:</strong> December 21, 2026</p>
 
-    <h2>1. Data Collection & Local Storage</h2>
-    <p>LeafFuse PDF Pro operates <strong>100% offline</strong> on your mobile device or browser. We do not collect, transmit, store, or analyze your personal documents, PDFs, e-books, or notes on any external cloud servers. All files remain strictly in your device's local IndexedDB and secure file storage.</p>
+    <p class="intro"><strong>LeafFuse PDF Pro</strong> is committed to protecting your privacy. This policy outlines our offline-first architecture, local storage principles, the limited cases where the app connects to outside services, and our document security standards.</p>
 
-    <h2>2. Camera & Permissions</h2>
-    <p>The app requests camera access exclusively for the local <strong>Camera Scanner</strong> tool to capture and perspective-flatten physical document pages. Camera video frames are processed entirely on your device and are never recorded, cached, or uploaded.</p>
+    <section>
+      <h2>1. Local Storage &amp; Offline-First Operation</h2>
+      <p>LeafFuse PDF Pro is built offline-first. Your documents, PDFs, e-books, images, and notes are stored <strong>locally on your device</strong>, in your device's local IndexedDB and sandboxed file storage. We do not require an account or sign-in, we do not upload your library to any cloud, and we do not collect, track, or analyze your personal documents remotely. Viewing, editing, filling, converting, scanning, the library, the vault, offline phrase packs, and read-aloud work without sending your documents anywhere.</p>
+      <p>There are two limited exceptions that involve outside services:</p>
+      <ul>
+        <li><strong>Full-text translation:</strong> Full-text translation uses Google Translate and MyMemory. When you translate a document while connected to the internet, only the text you choose to translate is sent to those services to return the translation. If you are offline, or do not use translation, no document text is sent.</li>
+        <li><strong>Text recognition (OCR):</strong> OCR downloads its engine and language data from a public CDN (jsDelivr) the first time it is used. No document content is sent.</li>
+      </ul>
+    </section>
 
-    <h2>3. Encrypted Vault &amp; Strictly Encrypted PDF Security</h2>
-    <p>Documents placed in the Local Vault are protected using Web Crypto AES-256-GCM local encryption with PBKDF2 key derivation (and <code>.vault</code> archive export), while locked PDF downloads and shares use ISO 32000-2 AES-256 (<code>/V 5 /R 6 /AESV3</code>) standard PDF encryption. Encryption keys never leave your device.</p>
+    <section>
+      <h2>2. Camera &amp; Permissions</h2>
+      <p>The app requests camera access exclusively for the local <strong>Camera Scanner</strong> tool to capture and perspective-flatten physical document pages. Camera video frames are processed entirely on your device and are never recorded, cached, or uploaded.</p>
+    </section>
 
-    <h2>4. Third-Party Trackers & Analytics</h2>
-    <p>We do not include any third-party advertising networks, analytics scripts, user tracking beacons, or telemetry SDKs.</p>
+    <section>
+      <h2>3. ISO 32000-2 &amp; Vault Encryption</h2>
+      <p>All cryptographic protections run directly on your device without relying on external services:</p>
+      <ul>
+        <li><strong>ISO 32000-2 AES-256 PDF Encryption:</strong> Document encryption and password protection comply with the official ISO 32000-2 standard using 256-bit AES encryption, providing industry-standard security and cross-platform compatibility for protected PDF files.</li>
+        <li><strong>Web Crypto AES-256-GCM Vault Security:</strong> Documents placed in your Local Vault are safeguarded with authenticated AES-256-GCM encryption powered by the browser's native Web Crypto API and PBKDF2 key derivation. Encryption keys are generated locally and never leave your device.</li>
+      </ul>
+    </section>
 
-    <h2>5. Terms of Service</h2>
-    <p>By downloading and using LeafFuse PDF Pro, you agree to use the software for personal document management. You retain 100% ownership of your documents. The software is provided "as is" without warranty of any kind.</p>
+    <section>
+      <h2>4. Third-Party Trackers &amp; Analytics</h2>
+      <p>We do not include any third-party advertising networks, analytics scripts, user tracking beacons, or telemetry SDKs.</p>
+    </section>
 
-    <div class="footer">
-      &copy; 2026 LeafFuse PDF Pro. All rights reserved.
-    </div>
-  </div>
+    <section>
+      <h2>5. In-App Purchases &amp; Subscriptions</h2>
+      <p>LeafFuse PDF Pro offers in-app purchases, including the Monthly Pro subscription and the Lifetime Pro License. All payments are handled by <strong>Apple through its StoreKit</strong> in-app purchase system. LeafFuse PDF Pro does not collect, process, or store your payment card information. Apple's handling of purchase and payment information is governed by Apple's own privacy policy.</p>
+    </section>
+
+    <section>
+      <h2>6. Data Retention &amp; Deletion</h2>
+      <p>Because all of your documents and app data stay locally on your device, you control them. You can delete individual files anytime inside the app, or remove all app data by uninstalling the app.</p>
+    </section>
+
+    <section>
+      <h2>7. Children's Privacy</h2>
+      <p>LeafFuse PDF Pro does not knowingly collect personal information from children under 13.</p>
+    </section>
+
+    <section>
+      <h2>8. Terms of Service</h2>
+      <p>By downloading and using LeafFuse PDF Pro, you agree to use the software for personal document management. You retain 100% ownership of your documents. The software is provided "as is" without warranty of any kind.</p>
+    </section>
+
+    <section>
+      <h2>9. Changes to This Policy</h2>
+      <p>We may update this Privacy Policy from time to time. Any updates will be posted on this page with an updated effective date.</p>
+    </section>
+
+    <section>
+      <h2>10. Contact Us</h2>
+      <p>If you have any questions about this Privacy Policy, these Terms, or need support, please email us at <a href="mailto:luminosity.waves@yahoo.com">luminosity.waves@yahoo.com</a>.</p>
+    </section>
+
+    <footer>
+      <p>© 2026 LeafFuse PDF Pro. All rights reserved.</p>
+      <p style="margin-top: 8px;"><a href="./">← Return to LeafFuse PDF</a></p>
+    </footer>
+  </main>
 </body>
 </html>
